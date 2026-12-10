@@ -37,4 +37,6 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   gem "dotenv-rails", ">= 2.1.1"
+
+  gem "minitest", "~> 5.25"
 end
