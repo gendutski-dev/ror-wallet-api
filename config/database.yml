@@ -15,10 +15,10 @@
 default: &default
   adapter: postgresql
   encoding: unicode
-  host: localhost
-  port: 5435
-  username: ror_wallet_api_usr
-  password: ror_wallet_api_password
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
+  port: <%= ENV.fetch("DB_PORT", 5435) %>
+  username: <%= ENV.fetch("DB_USER") %>
+  password: <%= ENV.fetch("DB_PASSWORD") %>
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
