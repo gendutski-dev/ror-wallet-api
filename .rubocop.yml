@@ -1,8 +1,105 @@
-# Omakase Ruby styling for Rails
-inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+# activate new cop by default
+AllCops:
+  NewCops: enable
 
-# Overwrite or add rules to create your own house style
-#
-# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
-# Layout/SpaceInsideArrayLiteralBrackets:
-#   Enabled: false
+# Omakase Ruby styling for Rails
+inherit_gem:
+  rubocop-rails-omakase: rubocop.yml
+
+# LAYOUT COPS
+Layout/ArgumentAlignment:
+  Enabled: true
+  EnforcedStyle: 'with_fixed_indentation'
+
+Layout/ClosingParenthesisIndentation:
+  Enabled: true
+
+Layout/MultilineMethodCallIndentation:
+  EnforcedStyle: indented
+  Enabled: true
+
+Layout/ExtraSpacing:
+  Enabled: true
+  ForceEqualSignAlignment: true
+
+Layout/LineLength:
+  Enabled: false
+
+Layout/TrailingWhitespace:
+  Enabled: true
+
+Layout/SpaceAroundOperators:
+  Enabled: true
+
+# override omakase default
+Layout/IndentationConsistency:
+  Enabled: true
+
+# override omakase default
+Layout/IndentationStyle:
+  Enabled: true
+  IndentationWidth: 2
+  EnforcedStyle: 'spaces'
+
+Layout/IndentationWidth:
+  Enabled: true
+
+Layout/CaseIndentation:
+  EnforcedStyle: case # default
+  IndentOneStep: true
+  IndentationWidth: 2
+
+# Hash Styles
+Layout/HashAlignment:
+  Enabled: true
+  EnforcedColonStyle: table
+  EnforcedHashRocketStyle: table
+
+Layout/FirstHashElementIndentation:
+  Enabled: true
+  EnforcedStyle: consistent
+
+# METRIC COPS
+Metrics/ClassLength:
+  Enabled: false
+
+Metrics/MethodLength:
+  Enabled: false
+
+Metrics/AbcSize:
+  Enabled: false
+
+# STYLE COPS
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+Style/SymbolArray:
+  Enabled: true
+  EnforcedStyle: 'brackets'
+
+Style/MethodCallWithoutArgsParentheses:
+  Enabled: false
+
+Style/AndOr:
+  EnforcedStyle: 'conditionals'
+
+Style/ParenthesesAroundCondition:
+  Enabled: false
+
+Style/RedundantReturn:
+  Enabled: false
+
+Style/SymbolProc:
+  Enabled: false
+
+Style/DefWithParentheses:
+  Enabled: false
+
+Style/RaiseArgs:
+  EnforcedStyle: compact
+
+Style/Documentation:
+  Enabled: false
+
+Style/RedundantSelf:
+  Enabled: false
