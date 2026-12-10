@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: ror-wallet-api-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ror_wallet_api_dev
+      POSTGRES_USER: ror_wallet_api_usr
+      POSTGRES_PASSWORD: ror_wallet_api_password
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U internal_wallet_usr -d internal_wallet_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
