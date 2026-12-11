@@ -9,7 +9,7 @@ gem "puma", ">= 5.0"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 # json 3.0 removed `quirks_mode` parameter which ActiveSupport 8.0 passes in decode and stringify
-gem "json", "< 3.0"
+gem "json", "< 4.0"
 # Use Redis adapter to run Action Cable in production
 # gem "redis", ">= 4.0.1"
 
