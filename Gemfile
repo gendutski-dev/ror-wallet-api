@@ -40,5 +40,5 @@ group :development, :test do
 
   gem "dotenv-rails", ">= 2.1.1"
 
-  gem "minitest", "~> 5.25"
+  gem "minitest", "~> 6.1"
 end
