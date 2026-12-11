@@ -10,9 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_10_081919) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_11_024603) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "sessions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "token_digest", null: false
+    t.datetime "expires_at", null: false
+    t.datetime "last_used_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["token_digest"], name: "index_sessions_on_token_digest", unique: true
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
 
   create_table "stocks", force: :cascade do |t|
     t.string "symbol", null: false
@@ -62,6 +73,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_10_081919) do
     t.index ["owner_type", "owner_id"], name: "index_wallets_on_owner_type_and_owner_id", unique: true
   end
 
+  add_foreign_key "sessions", "users"
   add_foreign_key "transactions", "wallets", column: "source_wallet_id"
   add_foreign_key "transactions", "wallets", column: "target_wallet_id"
 end
